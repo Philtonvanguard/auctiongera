@@ -95,13 +95,16 @@ app.config['SESSION_COOKIE_SECURE'] = bool(os.environ.get('RENDER'))
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 # The static half gets the same set from web/public/_headers. Change both together.
+# script-src is what stops Cloudflare's auto-injected Web Analytics beacon
+# (static.cloudflareinsights.com), which would otherwise run before any consent.
+# The tawk.to and jsdelivr entries are for the optional chat widget.
 SECURITY_HEADERS = {
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-Frame-Options': 'SAMEORIGIN',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-    'Content-Security-Policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+    'Content-Security-Policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://*.tawk.to https://cdn.jsdelivr.net; upgrade-insecure-requests",
 }
 
 

@@ -1068,8 +1068,9 @@ tr:hover td { background: rgba(255,255,255,0.02); }
 .auction-ended .bid-form { opacity: 0.5; pointer-events: none; }
 
 /* ══════════════════════════════════════════ CONSENT PROMPT
-   Corner card, not a full-width barrier. Only third-party chat is gated, so a
-   modal blocking the whole page would misrepresent how much is at stake. */
+   Corner card, not a full-width barrier. Only the visit counter and chat are gated,
+   so a modal blocking the whole page would misrepresent how much is at stake.
+   Yes and no look the same on purpose: refusing must be as easy as accepting. */
 .consent-box {
   position: fixed; left: 16px; bottom: 16px; z-index: 60;
   width: min(340px, calc(100vw - 32px));
@@ -1082,13 +1083,13 @@ tr:hover td { background: rgba(255,255,255,0.02); }
 
 .consent-title { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
 .consent-body  { color: var(--text-muted); font-size: 0.85rem; line-height: 1.55; margin-bottom: 14px; }
+.consent-body a { color: var(--text); text-decoration: underline; }
 .consent-actions { display: flex; gap: 8px; }
 .consent-btn {
   flex: 1; padding: 9px 12px; border-radius: var(--radius); font-size: 0.85rem;
   font-weight: 700; cursor: pointer; border: 1px solid var(--border);
   background: transparent; color: var(--text); transition: all var(--transition);
 }
-.consent-btn-yes { background: var(--primary); border-color: var(--primary); color: #12131a; }
 .consent-btn:hover { border-color: var(--primary); }
 
 /* ══════════════════════════════════════════ LOT GALLERY */

@@ -253,6 +253,32 @@ def test_chat_embed_is_not_loaded_without_consent():
 
 
 @check
+def test_visit_counter_waits_for_consent():
+    """The counter used to fire on load, before any choice and under Global
+    Privacy Control. It must ship inert, for consent.js to start after opt-in."""
+    for path in ('/login', '/privacy', '/es/privacy', '/no-such-page'):
+        html = A.app.test_client().get(path).data.decode()
+        scripts = [(tag, body) for tag, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S)
+                   if '/api/hit' in body or 'sendBeacon' in body]
+        assert scripts, '%s lost its visit counter, so this check proves nothing' % path
+        for tag, _body in scripts:
+            assert 'type="text/plain"' in tag and 'data-consent="analytics"' in tag,                 '%s counts the visit before the visitor opts in' % path
+
+
+@check
+def test_csp_blocks_the_injected_cloudflare_beacon():
+    """Cloudflare adds its Web Analytics script at the edge, after both apps have
+    answered, so no template can gate it. script-src can, on both halves."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    static_half = open(os.path.join(here, 'web', 'public', '_headers'), encoding='utf-8').read()
+    policy = A.app.test_client().get('/login').headers['Content-Security-Policy']
+    assert policy in static_half, 'the two halves send different Content-Security-Policy headers'
+    sources = re.search(r'script-src ([^;]+)', policy)
+    assert sources, 'no script-src, so the injected analytics beacon runs before consent'
+    assert 'cloudflareinsights' not in sources.group(1) and 'https:' not in sources.group(1).split()         and '*' not in sources.group(1).split(), 'script-src allows the injected analytics beacon'
+
+
+@check
 def test_register_enforces_a_password_length_server_side():
     """The form promised 8 characters, the input allowed 6, and the route
     checked nothing, so a direct POST could open a bidding account with a

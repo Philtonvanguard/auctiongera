@@ -175,6 +175,7 @@ body {
   line-height: 1.55;
   margin-bottom: 14px;
 }
+.consent-body a { color: var(--color-body); text-decoration: underline; }
 .consent-actions { display: flex; gap: 8px; }
 .consent-btn {
   flex: 1;
@@ -189,8 +190,3 @@ body {
   transition: border-color 200ms ease, background 200ms ease;
 }
 .consent-btn:hover { border-color: var(--color-gold); }
-.consent-btn-yes {
-  background: var(--color-gold);
-  border-color: var(--color-gold);
-  color: var(--color-ink);
-}

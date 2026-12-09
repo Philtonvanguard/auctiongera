@@ -169,8 +169,9 @@
 })();
 </script>
 
-<!-- Privacy-first analytics beacon — no cookies, no IP stored -->
-<script>
+<!-- Visit counter: path and referrer hostname, no cookies, no IP stored. Inert until
+     the visitor opts in: static/js/consent.js starts it, and never under GPC. -->
+<script type="text/plain" data-consent="analytics">
 (function(){
   try {
     var p = new URLSearchParams({
@@ -210,8 +211,8 @@ Tawk_API.onLoad = function(){
 </script>
 {% endif %}
 
-<!-- Consent gate for third-party chat, plus Global Privacy Control handling.
-     Loads on every page: it no-ops when chat is not configured. -->
+<!-- Consent gate for the visit counter and third-party chat, plus Global Privacy
+     Control handling. Loads on every page and asks only about what the page has. -->
 <script src="{{ url_for('static', filename='js/consent.js') }}" defer></script>
 </body>
 </html>
