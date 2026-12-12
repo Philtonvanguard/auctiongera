@@ -21,6 +21,3 @@ export const BUSINESS = {
   addressRegion: "DE",
   addressPostal: "19702",
 } as const;
-
-export const ADDRESS_ONE_LINE =
-  `${BUSINESS.addressLine}, ${BUSINESS.addressCity}, ${BUSINESS.addressRegion} ${BUSINESS.addressPostal}`;
